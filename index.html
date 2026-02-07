@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loja de Bolos: Delícias da Vovó</title>
+  <link rel="icon" type="image/gif"
+            href="img/logo.png" sizes="16x16">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{--brand:#d38;--accent:#fa8}
+    body{padding-top:84px}
+    header .logo{width:42px;height:42px;border-radius:8px;background:linear-gradient(135deg,var(--brand),#b06);display:inline-block}
+    .product-card img{height:160px;object-fit:cover}
+    .price-old{text-decoration:line-through;color:#888;margin-right:.5rem}
+    .cart-btn{cursor:pointer}
+    footer{background:#f8f9fa;padding:2rem 0}
+      /* Imagens responsivas das promoções */
+    .promo-img{width:140px;height:auto;object-fit:cover;border-radius:8px;}
+</style>
+</head>
+<body>
+  <header class="fixed-top bg-white shadow-sm">
+    <div class="container d-flex align-items-center justify-content-between py-2">
+      <div class="d-flex align-items-center gap-2">
+        <img src="img/logo.png" class="logo" alt="logo">
+        <div>
+          <h1 class="h5 mb-0">Delícias da Vovó</h1>
+          <small class="text-muted">Bolos fresquinhos todos os dias</small>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary btn-sm" id="btnCarrinho">🛒 Carrinho (<span id="cartCount">0</span>)</button>
+        <a href="#contato" class="btn btn-success btn-sm">Contato</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mt-4">
+    <nav class="my-3">
+      <ul class="nav nav-pills" role="tablist">
+        <li class="nav-item"><a class="nav-link active" data-bs-toggle="pill" href="#pills-bolos">Bolos</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="pill" href="#pills-bebidas">Bebidas</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="pill" href="#pills-doces">Doces</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="pill" href="#pills-cadastro">Cadastro</a></li>
+      </ul>
+    </nav>
+
+    <div class="tab-content">
+      <section id="pills-bolos" class="tab-pane fade show active">
+        <h2 class="h4 mb-3">Bolos</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <article class="col">
+            <div class="card product-card h-100">
+              <img src="img/boloC.webp" class="card-img-top" alt="Bolo de Cenoura">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h6">Bolo de Cenoura</h3>
+                <p class="mb-2 text-muted small">Cobertura de chocolate caseira.</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">R$ 22,00</span>
+                  <button class="btn btn-outline-primary btn-sm cart-btn" data-name="Bolo de Cenoura" data-price="22.00">🛒</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="col">
+            <div class="card product-card h-100">
+              <img src="img/boloL.jpg" class="card-img-top" alt="Bolo de Laranja">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h6">Bolo de Laranja</h3>
+                <p class="mb-2 text-muted small">Com cobertura cítrica.</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">R$ 26,00</span>
+                  <button class="btn btn-outline-primary btn-sm cart-btn" data-name="Bolo de Laranja" data-price="26.00">🛒</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="col">
+            <div class="card product-card h-100">
+              <img src="img/boloM.jfif" class="card-img-top" alt="Bolo de Milho">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h6">Bolo de milho</h3>
+                <p class="mb-2 text-muted small">Perfeito pro caf.</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">R$ 28,00</span>
+                  <button class="btn btn-outline-primary btn-sm cart-btn" data-name="Bolo de Morango" data-price="28.00">🛒</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="pills-bebidas" class="tab-pane fade">
+        <h2 class="h4 mb-3">Bebidas</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <article class="col">
+            <div class="card product-card h-100">
+              <img src="img/suco.jpg" class="card-img-top" alt="Suco Natural">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h6">Suco Natural</h3>
+                <p class="mb-2 text-muted small">Suco de maracujá!.</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">R$ 8,00</span>
+                  <button class="btn btn-outline-primary btn-sm cart-btn" data-name="Suco Natural" data-price="8.00">🛒</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="pills-doces" class="tab-pane fade">
+        <h2 class="h4 mb-3">Doces</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <article class="col">
+            <div class="card product-card h-100">
+              <img src="img/Brigadeiro.jpg" class="card-img-top" alt="Brigadeiro">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h6">Brigadeiro</h3>
+                <p class="mb-2 text-muted small">Tradicional.</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">R$ 3,00</span>
+                  <button class="btn btn-outline-primary btn-sm cart-btn" data-name="Brigadeiro" data-price="3.00">🛒</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="pills-cadastro" class="tab-pane fade">
+        <h2 class="h5">Cadastro</h2>
+        <form id="formCadastro" class="row g-3 needs-validation" novalidate>
+          <div class="col-md-6 form-floating">
+            <input type="text" class="form-control" id="nome" placeholder="Nome completo" required>
+            <label for="nome">Nome</label>
+            <div class="invalid-feedback">Informe seu nome.</div>
+          </div>
+          <div class="col-md-6 form-floating">
+            <input type="email" class="form-control" id="email" placeholder="email@exemplo.com" required>
+            <label for="email">Email</label>
+            <div class="invalid-feedback">Email inválido.</div>
+          </div>
+          <div class="col-md-6 form-floating">
+            <input type="password" class="form-control" id="senha" placeholder="Senha" required minlength="6">
+            <label for="senha">Senha</label>
+            <div class="invalid-feedback">Senha mínima 6 caracteres.</div>
+          </div>
+          <div class="col-md-6 form-floating">
+            <input type="password" class="form-control" id="confirma" placeholder="Confirma senha" required>
+            <label for="confirma">Confirma senha</label>
+            <div class="invalid-feedback" id="fb-conf">As senhas devem coincidir.</div>
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <button type="button" class="btn btn-primary" id="btnSubmit">Cadastrar</button>
+            <button type="reset" class="btn btn-outline-secondary">Limpar</button>
+          </div>
+        </form>
+
+        <div class="modal fade" id="modalResumo" tabindex="-1">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header"><h5 class="modal-title">Confirme seus dados</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+              <div class="modal-body">
+                <ul class="list-unstyled mb-0">
+                  <li><strong>Nome:</strong> <span id="r-nome"></span></li>
+                  <li><strong>Email:</strong> <span id="r-email"></span></li>
+                </ul>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-success" id="confirmarCadastro">Confirmar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+    <section class="my-5">
+      <h2 class="h5">Promoções</h2>
+      <div id="promoCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="card p-3 d-flex flex-row align-items-center">
+              <img src="img/promocao30.png" class="me-3 rounded promo-img" alt="Promo1">
+              <div>
+                <h3 class="h6 mb-1">Bolo + Suco</h3>
+                <div><span class="price-old">R$ 20,00</span><span class="fw-bold">R$ 14,00</span></div>
+                <p class="small text-muted mb-0">Promoção do dia.</p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="card p-3 d-flex flex-row align-items-center">
+              <img src="img/promocao33.png" class="me-3 rounded promo-img" alt="Promo2">
+              <div>
+                <h3 class="h6 mb-1">Meia dúzia de Brigadeiros</h3>
+                <div><span class="price-old">R$ 18,00</span><span class="fw-bold">R$ 12,00</span></div>
+                <p class="small text-muted mb-0">Leve 6 por preço especial.</p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="card p-3 d-flex flex-row align-items-center">
+              <picture class="me-3 rounded" style="display:block;width:200px;height:140px;overflow:hidden;flex:0 0 200px">
+                <img src="img/promocao18.png" class="me-3 rounded promo-img" alt="Promo3">
+              </picture>
+              <div>
+                <h3 class="h6 mb-1">Bolo Família</h3>
+                <div><span class="price-old">R$ 80,00</span><span class="fw-bold">R$ 65,00</span></div>
+                <p class="small text-muted mb-0">Perfeito para festas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contato" class="mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h3 class="h6">Horário de Funcionamento</h3>
+          <p class="mb-0">Seg-Sex: 10:00 - 22:00<br>Sab-Dom: 11:00 - 23:00</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <h3 class="h6">Endereço</h3>
+          <p class="mb-1">Rua Exemplo, 123 - Bairro Central</p>
+          <a href="https://wa.me/5574999848370" class="btn btn-success" target="_blank">WhatsApp para pedidos</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="modalCarrinho" tabindex="-1">
+    <div class="modal-dialog modal-dialog-right modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Seu Carrinho</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="cartItems">Nenhum item no carrinho.</div>
+          <div class="mt-3 text-end">
+            <strong>Total: R$ <span id="cartTotal">0.00</span></strong>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continuar comprando</button>
+          <button type="button" class="btn btn-success" id="checkoutBtn">Finalizar (simulação)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const cart = [];
+    const cartCount = document.getElementById('cartCount');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const modalCarrinho = new bootstrap.Modal(document.getElementById('modalCarrinho'));
+
+    function updateCartUI(){
+      cartCount.textContent = cart.length;
+      if(cart.length===0){
+        cartItems.textContent = 'Nenhum item no carrinho.';
+        cartTotalEl.textContent = '0.00';
+        return;
+      }
+      const ul = document.createElement('ul');
+      ul.className = 'list-group';
+      let total = 0;
+      cart.forEach((it,idx)=>{
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex justify-content-between align-items-center';
+        li.innerHTML = `<div>${it.name}</div><div>R$ ${it.price.toFixed(2)} <button class=\"btn btn-sm btn-link text-danger ms-2 remove-btn\" data-idx=\"${idx}\">Remover</button></div>`;
+        ul.appendChild(li);
+        total += it.price;
+      });
+      cartItems.innerHTML = '';
+      cartItems.appendChild(ul);
+      cartTotalEl.textContent = total.toFixed(2);
+      // attach remove handlers
+      document.querySelectorAll('.remove-btn').forEach(b=>{
+        b.addEventListener('click',e=>{
+          const i = Number(e.currentTarget.dataset.idx);
+          cart.splice(i,1);
+          updateCartUI();
+        })
+      })
+    }
+
+    document.getElementById('btnCarrinho').addEventListener('click',()=>{
+      updateCartUI();
+      modalCarrinho.show();
+    });
+
+    document.querySelectorAll('.cart-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const name = btn.dataset.name;
+        const price = Number(btn.dataset.price);
+        cart.push({name,price});
+        updateCartUI();
+        // small feedback
+        btn.classList.remove('btn-outline-primary');
+        btn.classList.add('btn-primary');
+        setTimeout(()=>{btn.classList.remove('btn-primary');btn.classList.add('btn-outline-primary');},800);
+      })
+    });
+
+    // Cadastro form
+    const form = document.getElementById('formCadastro');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const modalResumo = new bootstrap.Modal(document.getElementById('modalResumo'));
+    btnSubmit.addEventListener('click',()=>{
+      if(!form.checkValidity()){
+        form.classList.add('was-validated');
+        return;
+      }
+      const senha = document.getElementById('senha').value;
+      const confirma = document.getElementById('confirma').value;
+      if(senha !== confirma){
+        document.getElementById('fb-conf').textContent = 'As senhas devem coincidir.';
+        document.getElementById('confirma').classList.add('is-invalid');
+        return;
+      }
+      document.getElementById('r-nome').textContent = document.getElementById('nome').value;
+      document.getElementById('r-email').textContent = document.getElementById('email').value;
+      modalResumo.show();
+    });
+
+    document.getElementById('confirmarCadastro').addEventListener('click',()=>{
+      modalResumo.hide();
+      form.reset();
+      form.classList.remove('was-validated');
+      alert('Cadastro realizado com sucesso (simulação).');
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click',()=>{
+      if(cart.length===0){alert('Seu carrinho está vazio.');return}
+      alert('Checkout simulado. Total: R$ ' + cart.reduce((s,i)=>s+i.price,0).toFixed(2));
+      cart.length = 0; updateCartUI(); modalCarrinho.hide();
+    });
+
+  </script>
+</body>
+</html>
